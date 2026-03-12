@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# Watch Sass entrypoint and recompile on changes.
+
+bundle exec sass app/assets/stylesheets/application.scss app/assets/stylesheets/application.css --load-path app/assets/stylesheets --watch

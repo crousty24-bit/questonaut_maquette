@@ -1,0 +1,33 @@
+<div class="stars-bg" id="stars"></div>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="brand" href="<%= dashboard_path %>">
+      <div class="brand-icon">&#x1F680;</div>
+      <span class="brand-text">Questonaut</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-item active" href="<%= dashboard_path %>">Dashboard</a>
+      <a class="nav-item" href="<%= habits_path %>">Habits</a>
+      <a class="nav-item" href="<%= stats_path %>">Statistics</a>
+    </div>
+    <div class="nav-actions">
+      <div class="user-chip">
+        <div>
+          <div class="user-name"><%= @user.name %></div>
+          <div class="user-level">Level <%= @user.level %></div>
+        </div>
+        <div class="avatar">&#x1F468;&#x200D;&#x1F680;</div>
+      </div>
+      <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-ghost" %>
+    </div>
+  </div>
+</nav>
+
+<section class="page" id="dashboard-content">
+  <%= render "content" %>
+</section>
+
+
+
+

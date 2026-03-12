@@ -1,0 +1,98 @@
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--neon-purple), #ff006e);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 16px;
+}
+
+.badge-item {
+  text-align: center;
+  background: transparent;
+  padding: 0;
+}
+
+.badge-item.locked {
+  opacity: 0.5;
+}
+
+.badge-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  font-size: 24px;
+}
+
+.badge-title {
+  font-weight: 700;
+}
+
+.badge-sub {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+.pixel-badge {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.pixel-badge:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.pixel-badge.locked {
+  filter: grayscale(100%) brightness(0.3);
+  opacity: 0.6;
+}
+
+.badge-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.badge-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--neon-cyan);
+  text-align: center;
+}
+
+.badge-link:hover {
+  color: #7fe9ff;
+}
+
+.badge-item .badge-name {
+  font-size: 11px;
+  margin-top: 8px;
+  color: #e2e8f0;
+}
+
+.badge-item .badge-desc {
+  font-size: 9px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.badge-item.locked .badge-name,
+.badge-item.locked .badge-desc {
+  color: #555;
+}

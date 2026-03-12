@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# Compile Sass entrypoint into the asset pipeline CSS.
+# This keeps styles in sync when editing partials.
+
+bundle exec sass app/assets/stylesheets/application.scss app/assets/stylesheets/application.css --load-path app/assets/stylesheets

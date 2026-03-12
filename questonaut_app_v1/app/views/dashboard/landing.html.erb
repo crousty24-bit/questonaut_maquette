@@ -1,0 +1,89 @@
+<div class="stars-bg" id="stars"></div>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="brand" href="<%= dashboard_path %>">
+      <div class="brand-icon">&#x1F680;</div>
+      <span class="brand-text">Questonaut</span>
+    </a>
+    <div class="nav-actions">
+      <% if user_signed_in? %>
+        <a class="btn btn-ghost" href="<%= dashboard_path %>">Dashboard</a>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-primary" %>
+      <% else %>
+        <a class="btn btn-primary" href="<%= new_user_session_path %>">Start Mission</a>
+      <% end %>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="pill">New Mission Available</div>
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight brand-font text-white">Become the <span>Commander</span> of Your Habits</h1>
+      <p>Questonaut turns your daily routine into a space adventure. Every validated habit moves you closer to the stars.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="<%= user_signed_in? ? dashboard_path : new_user_session_path %>">Launch Mission</a>
+        <a class="btn btn-secondary" href="<%= user_signed_in? ? dashboard_path : new_user_session_path %>">View Demo</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <strong>10k+</strong>
+          <span>Active Astronauts</span>
+        </div>
+        <div>
+          <strong>500k+</strong>
+          <span>Missions Completed</span>
+        </div>
+        <div>
+          <strong>98%</strong>
+          <span>Success Rate</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-glow animate-pulse"></div>
+      <div class="relative glass-panel rounded-3xl p-8 neon-glow">
+        <div class="card-header">
+          <div class="card-icon">&#x1F4CA;</div>
+          <div>
+            <div class="card-title">Mission Dashboard</div>
+            <div class="card-sub">Day 42 of mission</div>
+          </div>
+          <span class="level">LVL 12</span>
+        </div>
+        <div class="card-progress">
+          <div class="progress-labels">
+            <span>Progress to Level 13</span>
+            <span class="accent">2,450 / 3,000 XP</span>
+          </div>
+          <div class="xp-bar">
+            <div class="xp-fill" style="width: 82%"></div>
+          </div>
+        </div>
+        <div class="card-metrics">
+          <div>
+            <div class="metric-icon">&#x1F525;</div>
+            <span>Streak 15d</span>
+          </div>
+          <div>
+            <div class="metric-icon">&#x1F3C6;</div>
+            <span>12 badges</span>
+          </div>
+          <div>
+            <div class="metric-icon">&#x2705;</div>
+            <span>8/8 today</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+

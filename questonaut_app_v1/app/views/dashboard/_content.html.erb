@@ -1,0 +1,79 @@
+﻿<div id="dashboard-header" data-missions-target="dashboardHeader">
+  <%= render "header" %>
+</div>
+
+<div class="dashboard-grid">
+  <div id="dashboard-main" data-missions-target="dashboardMain">
+    <%= render "main" %>
+  </div>
+
+  <div id="dashboard-sidebar" data-missions-target="dashboardSidebar">
+    <%= render "sidebar" %>
+  </div>
+</div>
+
+<div class="modal" id="mission-modal" data-controller="mission-form" data-action="click->modal#backdrop">
+  <div class="modal-card" data-action="click->modal#stopPropagation">
+    <button class="modal-close" data-action="click->modal#close">×</button>
+    <h3>New Mission</h3>
+    <div id="mission-errors" data-missions-target="missionErrors"><%= render "habits/form_errors", errors: @habit_errors %></div>
+    <%= form_with model: Habit.new,
+                  url: habits_path,
+                  class: "modal-form",
+                  data: { action: "submit->missions#create", turbo: false, "missions-target": "missionForm" } do |f| %>
+      <label>Mission Name</label>
+      <%= f.text_field :name, required: true, placeholder: "e.g., Morning Meditation" %>
+
+      <label>Description</label>
+      <%= f.text_area :description, rows: 3, placeholder: "Describe your goal" %>
+
+      <div class="form-block">
+        <label>Frequency</label>
+        <div class="freq-options">
+          <button type="button" class="freq-option selected" data-action="click->mission-form#selectFrequency" data-value="daily">
+            <div class="freq-icon">📅</div>
+            <div class="freq-title">Daily</div>
+            <div class="freq-sub">Validate every day</div>
+          </button>
+          <button type="button" class="freq-option" data-action="click->mission-form#selectFrequency" data-value="weekly">
+            <div class="freq-icon">📆</div>
+            <div class="freq-title">Weekly</div>
+            <div class="freq-sub">Once per week only</div>
+          </button>
+        </div>
+        <%= f.hidden_field :frequency, value: "daily", data: { "mission-form-target": "frequency" } %>
+      </div>
+
+      <div class="form-block">
+        <label>Category (select one)</label>
+        <div class="tag-options">
+          <button type="button" class="selectable-tag tag-health selected" data-action="click->mission-form#selectCategory" data-value="health">Health</button>
+          <button type="button" class="selectable-tag tag-productivity" data-action="click->mission-form#selectCategory" data-value="productivity">Productivity</button>
+          <button type="button" class="selectable-tag tag-learning" data-action="click->mission-form#selectCategory" data-value="learning">Learning</button>
+          <button type="button" class="selectable-tag tag-fitness" data-action="click->mission-form#selectCategory" data-value="fitness">Fitness</button>
+        </div>
+        <%= f.hidden_field :category, value: "health", data: { "mission-form-target": "category" } %>
+      </div>
+
+      <div class="form-block">
+        <label>Difficulty (select one)</label>
+        <div class="tag-options">
+          <button type="button" class="selectable-tag tag-easy" data-action="click->mission-form#selectDifficulty" data-value="easy">Easy (+50 XP)</button>
+          <button type="button" class="selectable-tag tag-medium selected" data-action="click->mission-form#selectDifficulty" data-value="medium">Medium (+100 XP)</button>
+          <button type="button" class="selectable-tag tag-hard" data-action="click->mission-form#selectDifficulty" data-value="hard">Hard (+200 XP)</button>
+        </div>
+        <%= f.hidden_field :difficulty, value: "medium", data: { "mission-form-target": "difficulty" } %>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-action="click->modal#close">Cancel</button>
+        <%= f.submit "Create Mission", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+
+
+
+

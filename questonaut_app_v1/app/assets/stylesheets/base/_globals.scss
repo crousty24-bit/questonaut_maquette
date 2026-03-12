@@ -1,0 +1,12 @@
+body.questonaut {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top, rgba(13, 20, 50, 0.8), var(--dark-bg));
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

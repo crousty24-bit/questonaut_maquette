@@ -1,0 +1,246 @@
+.card {
+  position: relative;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--glass-shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #36d1ff, #3b82f6);
+  display: grid;
+  place-items: center;
+}
+
+.card-progress {
+  margin-top: 24px;
+}
+
+.card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.card-metrics div {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.metric-icon {
+  font-size: 20px;
+}
+
+.habit-card {
+  background: var(--panel-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.habit-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 243, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 243, 255, 0.1);
+}
+
+.habit-info {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.habit-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.habit-icon.health { color: #ff6b81; }
+.habit-icon.productivity { color: var(--neon-cyan); }
+.habit-icon.learning { color: var(--neon-purple); }
+.habit-icon.fitness { color: #ffa502; }
+
+.habit-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.habit-title .name.done {
+  text-decoration: line-through;
+  color: var(--muted-text);
+}
+
+.tag {
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tag.health { background: rgba(255, 71, 87, 0.2); color: #ff6b81; border: 1px solid rgba(255, 71, 87, 0.4); }
+.tag.productivity { background: rgba(0, 243, 255, 0.2); color: var(--neon-cyan); border: 1px solid rgba(0, 243, 255, 0.4); }
+.tag.learning { background: rgba(188, 19, 254, 0.2); color: var(--neon-purple); border: 1px solid rgba(188, 19, 254, 0.4); }
+.tag.fitness { background: rgba(255, 165, 2, 0.2); color: #ffa502; border: 1px solid rgba(255, 165, 2, 0.4); }
+
+.difficulty.easy { color: var(--neon-green); }
+.difficulty.medium { color: var(--neon-yellow); }
+.difficulty.hard { color: var(--neon-red); }
+
+.habit-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--muted-text);
+  margin-top: 6px;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-block {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.panel-block h4 {
+  margin-top: 0;
+}
+
+.mini-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.progress-mini {
+  background: rgba(255, 255, 255, 0.08);
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-mini div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.category-item {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+}
+
+.category-item.health { border: 1px solid rgba(255, 71, 87, 0.2); }
+.category-item.productivity { border: 1px solid rgba(0, 243, 255, 0.2); }
+.category-item.learning { border: 1px solid rgba(188, 19, 254, 0.2); }
+.category-item.fitness { border: 1px solid rgba(255, 165, 2, 0.2); }
+
+.habit-tile {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tile-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tile-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.detail-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.detail-icon.health { color: #ff6b81; }
+.detail-icon.productivity { color: var(--neon-cyan); }
+.detail-icon.learning { color: var(--neon-purple); }
+.detail-icon.fitness { color: #ffa502; }
+
+.detail-title {
+  font-weight: 600;
+}
+
+.detail-sub {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.detail-metrics {
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.detail-metrics strong {
+  display: block;
+  color: #e2e8f0;
+}

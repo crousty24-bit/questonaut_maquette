@@ -1,0 +1,26 @@
+﻿<div class="dashboard-header">
+  <div class="header-card">
+    <div class="header-top">
+      <div class="header-profile">
+        <div class="avatar large">👨‍🚀</div>
+        <div>
+          <h2>Welcome back, <%= @user.name %></h2>
+          <p>Day <%= (@user.created_at.to_date..@today).count %> of your exploration mission</p>
+          <div class="badge">Level <%= @user.level %></div>
+        </div>
+      </div>
+      <div class="header-cta">
+        <button class="btn btn-primary" data-action="click->modal#open" data-modal-id="mission-modal">+ New Mission</button>
+      </div>
+    </div>
+    <div class="xp-section">
+      <div class="progress-labels">
+        <span>Progress to Level <%= @user.level + 1 %></span>
+        <span class="muted"><%= @user.xp %> / <%= @user.next_level_xp %> XP</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" style="width: <%= @user.xp_progress_percent %>%"></div>
+      </div>
+    </div>
+  </div>
+</div>

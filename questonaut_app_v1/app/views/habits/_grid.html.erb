@@ -1,0 +1,36 @@
+﻿<% habits.each do |habit| %>
+  <div class="habit-tile">
+    <div class="tile-header">
+      <div class="habit-icon <%= habit.category %>"><%= habit.category_icon %></div>
+      <div>
+        <h4><%= habit.name %></h4>
+        <div class="tile-tags">
+          <span class="tag <%= habit.category %>"><%= habit.category_label %></span>
+          <span class="frequency-tag freq-<%= habit.frequency %>"><%= habit.frequency_label %></span>
+        </div>
+      </div>
+    </div>
+    <p><%= habit.description %></p>
+    <div class="tile-meta">
+      <span class="difficulty <%= habit.difficulty %>">Difficulty <%= habit.difficulty_label %></span>
+      <span>+<%= habit.xp_value %> XP</span>
+    </div>
+    <div class="tile-actions">
+      <button type="button"
+              class="btn btn-ghost"
+              data-action="click->missions#edit"
+              title="Edit">✏️</button>
+      <button type="button"
+              class="btn btn-ghost"
+              data-action="click->missions#toggleArchive"
+              data-url="<%= toggle_archive_habit_path(habit) %>"
+              title="Archive">📦</button>
+      <button type="button"
+              class="btn btn-danger"
+              data-action="click->missions#destroy"
+              data-url="<%= habit_path(habit) %>"
+              title="Delete">🗑️</button>
+    </div>
+  </div>
+<% end %>
+

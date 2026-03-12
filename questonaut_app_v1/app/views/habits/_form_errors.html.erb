@@ -1,0 +1,10 @@
+﻿<% if errors.present? %>
+  <div class="form-errors">
+    <p>Please fix the following:</p>
+    <ul>
+      <% errors.each do |error| %>
+        <li><%= error %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

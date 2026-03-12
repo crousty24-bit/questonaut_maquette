@@ -1,0 +1,19 @@
+﻿<%= turbo_stream.replace "dashboard-header" do %>
+  <%= render "dashboard/header" %>
+<% end %>
+
+<%= turbo_stream.replace "dashboard-main" do %>
+  <%= render "dashboard/main" %>
+<% end %>
+
+<%= turbo_stream.replace "dashboard-sidebar" do %>
+  <%= render "dashboard/sidebar" %>
+<% end %>
+
+<%= turbo_stream.replace "habits-content" do %>
+  <%= render "habits/content" %>
+<% end %>
+
+<%= turbo_stream.replace "mission-errors" do %>
+  <%= render "habits/form_errors", errors: @habit_errors %>
+<% end %>

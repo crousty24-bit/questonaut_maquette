@@ -1,0 +1,44 @@
+﻿<div class="main-panel">
+  <div class="panel-header">
+    <h3>Today's Missions</h3>
+    <div class="panel-meta">
+      <span>(<%= @completed_today %>/<%= @habits.size %> completed)</span>
+      <span><%= l(@today, format: :long) %></span>
+    </div>
+  </div>
+
+  <div class="habit-list">
+    <% @habits.each do |habit| %>
+      <div class="habit-card">
+        <div class="habit-info">
+          <div class="habit-icon <%= habit.category %>"><%= habit.category_icon %></div>
+          <div>
+            <div class="habit-title">
+              <span class="name <%= habit.completed_today?(@today) ? "done" : "" %>"><%= habit.name %></span>
+              <span class="tag <%= habit.category %>"><%= habit.category_label %></span>
+              <span class="frequency-tag freq-<%= habit.frequency %>"><%= habit.frequency_label %></span>
+              <span class="difficulty <%= habit.difficulty %>">• <%= habit.difficulty_label %></span>
+            </div>
+            <p><%= habit.description %></p>
+            <div class="habit-meta">
+              <span>Streak <%= habit.streak %> days</span>
+              <span>+<%= habit.xp_value %> XP</span>
+            </div>
+          </div>
+        </div>
+        <div class="habit-actions">
+          <button type="button"
+                  class="validate-btn minus <%= habit.failed_today?(@today) ? "active" : "" %>"
+                  data-action="click->missions#fail"
+                  data-url="<%= fail_habit_path(habit) %>"
+                  title="Not done (resets streak)">−</button>
+          <button type="button"
+                  class="validate-btn plus <%= habit.completed_today?(@today) ? "active" : "" %>"
+                  data-action="click->missions#complete"
+                  data-url="<%= complete_habit_path(habit) %>"
+                  title="Validate">+</button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

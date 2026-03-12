@@ -1,0 +1,179 @@
+<div class="stars-bg" id="stars"></div>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="brand" href="<%= dashboard_path %>">
+      <div class="brand-icon">&#x1F680;</div>
+      <span class="brand-text">Questonaut</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-item" href="<%= dashboard_path %>">Dashboard</a>
+      <a class="nav-item" href="<%= habits_path %>">Habits</a>
+      <a class="nav-item active" href="<%= stats_path %>">Statistics</a>
+    </div>
+    <div class="nav-actions">
+      <div class="user-chip">
+        <div>
+          <div class="user-name"><%= @user.name %></div>
+          <div class="user-level">Level <%= @user.level %></div>
+        </div>
+        <div class="avatar">&#x1F468;&#x200D;&#x1F680;</div>
+      </div>
+      <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-ghost" %>
+    </div>
+  </div>
+</nav>
+
+<section class="page stats-page">
+  <% if flash[:notice].present? %>
+    <div class="toast toast-success" data-controller="toast"><%= flash[:notice] %></div>
+  <% elsif flash[:alert].present? %>
+    <div class="toast toast-alert" data-controller="toast"><%= flash[:alert] %></div>
+  <% end %>
+
+  <h2>Mission Report</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= @stats[:success_rate] %>%</div>
+      <div class="stat-label">Success rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= @stats[:total_days] %></div>
+      <div class="stat-label">Mission days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= @stats[:best_streak] %></div>
+      <div class="stat-label">Best streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= @stats[:badges] %></div>
+      <div class="stat-label">Badges unlocked</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="panel-block">
+      <h3>Weekly progress</h3>
+      <canvas id="weeklyChart" height="200"></canvas>
+    </div>
+    <div class="panel-block">
+      <h3>Category distribution</h3>
+      <canvas id="categoryChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="panel-block">
+    <h3>Badge collection</h3>
+    <div class="badge-grid">
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=welcome" class="pixel-badge" alt="Welcome">
+        <div class="badge-name">Welcome</div>
+        <div class="badge-desc">First login</div>
+      </div>
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=first" class="pixel-badge" alt="First Step">
+        <div class="badge-name">First Step</div>
+        <div class="badge-desc">First habit</div>
+      </div>
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=check" class="pixel-badge" alt="Validator">
+        <div class="badge-name">Validator</div>
+        <div class="badge-desc">First check</div>
+      </div>
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=rocket" class="pixel-badge" alt="Rocket">
+        <div class="badge-name">Rocket</div>
+        <div class="badge-desc">Launch</div>
+      </div>
+      <div class="badge-item locked">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=planet" class="pixel-badge locked" alt="Planet">
+        <div class="badge-name">Planet</div>
+        <div class="badge-desc">???</div>
+      </div>
+      <div class="badge-item locked">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=elite" class="pixel-badge locked" alt="Elite">
+        <div class="badge-name">Elite</div>
+        <div class="badge-desc">???</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-block">
+    <h3>Detailed analysis</h3>
+    <div class="detail-list">
+      <% @top_habits.each do |habit| %>
+        <div class="detail-item">
+          <div class="detail-icon <%= habit.category %>"><%= habit.category_icon %></div>
+          <div>
+            <div class="detail-title"><%= habit.name %></div>
+            <div class="detail-sub"><%= habit.category_label %> • Difficulty <%= habit.difficulty_label %></div>
+          </div>
+          <div class="detail-metrics">
+            <strong><%= habit.streak %> days</strong>
+            <span>Current streak</span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-7jTFXyM/OsHIo5PZejR8o+HDx0cI2WNprQXgud9oVwhc3PrprwNAn9N0fjfjrNOG6VXfQHhc5YVZL6Hd+gY1jw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  const weeklyLabels = <%= raw @weekly_labels.to_json %>
+  const weeklyData = <%= raw @weekly_data.to_json %>
+  const categoryLabels = <%= raw Habit.categories.keys.map(&:capitalize).to_json %>
+  const categoryData = <%= raw @category_data.to_json %>
+
+  const weeklyChart = document.getElementById("weeklyChart")
+  if (weeklyChart) {
+    new Chart(weeklyChart, {
+      type: "line",
+      data: {
+        labels: weeklyLabels,
+        datasets: [
+          {
+            data: weeklyData,
+            borderColor: "#00f3ff",
+            backgroundColor: "rgba(0, 243, 255, 0.15)",
+            tension: 0.35,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.1)" } },
+          x: { ticks: { color: "#9ca3af" }, grid: { display: false } }
+        }
+      }
+    })
+  }
+
+  const categoryChart = document.getElementById("categoryChart")
+  if (categoryChart) {
+    new Chart(categoryChart, {
+      type: "doughnut",
+      data: {
+        labels: categoryLabels,
+        datasets: [
+          {
+            data: categoryData,
+            backgroundColor: ["#ff4757", "#00f3ff", "#bc13fe", "#ffa502"],
+            borderWidth: 0
+          }
+        ]
+      },
+      options: {
+        plugins: { legend: { position: "bottom", labels: { color: "#9ca3af" } } }
+      }
+    })
+  }
+</script>
+
+
+
+
+

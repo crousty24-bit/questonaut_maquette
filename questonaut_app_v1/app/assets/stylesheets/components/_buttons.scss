@@ -1,0 +1,102 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-cyan), #0081ff);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  color: #e2e8f0;
+  background: rgba(0, 243, 255, 0.08);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 243, 255, 0.15);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.validate-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  font-size: 22px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.validate-btn.plus {
+  background: rgba(10, 255, 104, 0.1);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.validate-btn.plus:hover,
+.validate-btn.plus.active {
+  background: var(--neon-green);
+  color: #0a0e27;
+  box-shadow: 0 0 20px rgba(10, 255, 104, 0.4);
+}
+
+.validate-btn.minus {
+  background: rgba(255, 71, 87, 0.1);
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+}
+
+.validate-btn.minus:hover,
+.validate-btn.minus.active {
+  background: var(--neon-red);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+}
+
+.tile-actions .btn {
+  transition: all 0.3s ease;
+}
+
+.tile-actions .btn:hover {
+  transform: translateY(-2px);
+}

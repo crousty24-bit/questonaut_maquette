@@ -1,0 +1,48 @@
+﻿<div class="stars-bg" id="stars"></div>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-icon">🚀</div>
+      <span class="brand-text">Questonaut</span>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="<%= root_path %>">Back to landing</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page auth-page">
+  <% if flash[:notice].present? %>
+    <div class="toast toast-success" data-controller="toast"><%= flash[:notice] %></div>
+  <% elsif flash[:alert].present? %>
+    <div class="toast toast-alert" data-controller="toast"><%= flash[:alert] %></div>
+  <% end %>
+
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+    <p>Log in to continue your mission.</p>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
+      <label>Email</label>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+
+      <label>Password</label>
+      <%= f.password_field :password, autocomplete: "current-password" %>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="checkbox-row">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "Remember me" %>
+        </div>
+      <% end %>
+
+      <%= f.submit "Log in", class: "btn btn-primary" %>
+    <% end %>
+
+    <div class="auth-links">
+      <%= link_to "Forgot your password?", new_password_path(resource_name) %>
+      <%= link_to "Create an account", new_registration_path(resource_name) %>
+    </div>
+  </div>
+</section>

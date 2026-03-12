@@ -1,0 +1,60 @@
+﻿<aside class="side-panel">
+  <div class="streak-card">
+    <div class="flame">🔥</div>
+    <div class="streak-number"><%= @habits.map(&:streak).max || 0 %> days</div>
+    <div class="muted">Current best streak</div>
+  </div>
+
+  <div class="panel-block">
+    <h4>Recent Badges</h4>
+    <div class="badge-row">
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=welcome" class="pixel-badge" alt="Welcome">
+        <div class="badge-name">Welcome</div>
+      </div>
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=check" class="pixel-badge" alt="First Check">
+        <div class="badge-name">First Check</div>
+      </div>
+      <div class="badge-item">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=rocket" class="pixel-badge" alt="Launcher">
+        <div class="badge-name">Launcher</div>
+      </div>
+    </div>
+    <a class="badge-link" href="<%= stats_path %>">View all badges →</a>
+  </div>
+
+  <div class="panel-block">
+    <h4>This week</h4>
+    <div class="mini-stat">
+      <span>Completion rate</span>
+      <% total_week = @weekly_data.sum %>
+      <% possible_week = @habits.size * 7 %>
+      <% percent = possible_week.zero? ? 0 : ((total_week.to_f / possible_week) * 100).round %>
+      <strong><%= percent %>%</strong>
+    </div>
+    <div class="progress-mini">
+      <div style="width: <%= percent %>%"></div>
+    </div>
+    <div class="mini-stat">
+      <span>Active habits</span>
+      <strong><%= @habits.size %></strong>
+    </div>
+    <div class="mini-stat">
+      <span>XP earned</span>
+      <strong>+<%= total_week * 25 %> XP</strong>
+    </div>
+  </div>
+
+  <div class="panel-block">
+    <h4>Category distribution</h4>
+    <div class="category-grid">
+      <% Habit.categories.keys.each_with_index do |cat, idx| %>
+        <div class="category-item <%= cat %>">
+          <span><%= cat.capitalize %></span>
+          <strong><%= @category_data[idx] %></strong>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</aside>
